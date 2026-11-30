@@ -81,7 +81,7 @@ body{
 }
 
 .container{
-  max-width:900px;
+  max-width:1080px;
   margin:28px auto;
   padding:20px;
   background:var(--card);
@@ -169,27 +169,42 @@ button.ghost-btn:hover{
   flex-wrap:wrap;
 }
 
+/* ORGANIZACIÓN COMPACTA EN CUADRÍCULA */
 .entries{
   margin-top:12px;
   background:var(--surface);
   border:1px solid var(--border);
   padding:12px;
   border-radius:var(--radius-sm);
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(290px, 1fr));
+  gap:10px;
+  max-height:460px;
+  overflow-y:auto;
+}
+
+.entries:empty::after{
+  content:"Sin registros";
+  color:var(--muted);
+  font-size:0.84rem;
+  grid-column:1 / -1;
+  text-align:center;
+  padding:12px 0;
 }
 
 .entry{
-  padding:12px 14px;
+  padding:10px 12px;
   border-radius:var(--radius-sm);
-  margin-bottom:10px;
+  margin-bottom:0;
   background:var(--card);
   border:1px solid var(--border);
   transition:var(--transition);
   position:relative;
   cursor:pointer;
-}
-
-.entry:last-child{
-  margin-bottom:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:6px;
 }
 
 .entry:hover{
@@ -197,13 +212,35 @@ button.ghost-btn:hover{
   transform:translateY(-1px);
 }
 
+.entry-body{
+  font-size:0.9rem;
+  line-height:1.35;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  word-break:break-word;
+}
+
 .entry .meta{
-  font-size:0.82rem;
+  font-size:0.76rem;
   color:var(--muted);
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-top:6px;
+  gap:6px;
+  margin-top:2px;
+}
+
+.entry .meta span:first-child{
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:2px 7px;
+  border-radius:999px;
+  max-width:55%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
 .small{
@@ -212,11 +249,136 @@ button.ghost-btn:hover{
 }
 
 .controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin-top:4px;
+}
+
+.controls select{
+  padding:5px 8px !important;
+  font-size:0.78rem !important;
+  width:100%;
+  min-width:0;
+}
+
+/* SEGMENTED TABS & DUAL-COLUMN WORKSPACE */
+.workspace-bar{
   display:flex;
-  gap:10px;
+  justify-content:space-between;
   align-items:center;
+  gap:10px;
   flex-wrap:wrap;
+  margin-top:16px;
+  padding:8px 12px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+}
+
+.view-tabs{
+  display:inline-flex;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:3px;
+  gap:3px;
+}
+
+.view-tab{
+  background:transparent;
+  color:var(--muted);
+  border:none;
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:0.82rem;
+  font-weight:500;
+}
+
+.view-tab:hover{
+  color:var(--text);
+  filter:none;
+  transform:none;
+}
+
+.view-tab.active{
+  background:var(--accent);
+  color:var(--accent-contrast);
+}
+
+.workspace-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:12px;
+  align-items:start;
+}
+
+.workspace-grid.single-col{
+  grid-template-columns:1fr;
+}
+
+.workspace-grid .panel{
+  margin-top:0 !important;
+}
+
+.panel-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.panel-toolbar-actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.panel-toolbar-actions button{
+  padding:6px 10px;
+  font-size:0.8rem;
+}
+
+.count-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:1px 7px;
+  border-radius:999px;
+  font-size:0.74rem;
+  font-weight:600;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--muted);
+  margin-left:5px;
+}
+
+.selection-bar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
   margin-top:10px;
+  padding:8px 12px;
+  background:var(--surface);
+  border:1px solid var(--accent);
+  border-radius:var(--radius-sm);
+}
+
+.selection-bar button{
+  padding:6px 11px;
+  font-size:0.82rem;
+}
+
+.composer-toggle-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
 
 .search-panel{
@@ -262,23 +424,40 @@ button.ghost-btn:hover{
 .gear-btn{
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  padding:8px 13px;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  padding:0;
   border-radius:999px;
   background:var(--surface);
   color:var(--text);
   border:1px solid var(--border);
-  font-size:0.88rem;
+  font-size:1.1rem;
   font-weight:500;
 }
 
 .gear-icon{
-  display:inline-block;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   transition:transform 0.25s ease;
 }
 
 .gear-btn:hover .gear-icon{
   transform:rotate(45deg);
+}
+
+.logout-icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  padding:0;
+  border-radius:999px;
+  background:#8b1d1d;
+  color:#ffffff;
+  border:none;
 }
 
 /* Selector dentro del modal de edición */
@@ -297,11 +476,15 @@ button.ghost-btn:hover{
   color:var(--text);
 }
 
+@media(max-width:860px){
+  .workspace-grid{ grid-template-columns:1fr; }
+}
+
 @media(max-width:720px){
   .container{ margin:14px; padding:16px; }
-  .entry .meta{ flex-direction:column; align-items:flex-start; gap:4px; }
   .search-panel{ flex-direction:column; align-items:stretch; }
   .advanced-search-fields{ grid-template-columns:1fr !important; }
+  .entries{ grid-template-columns:1fr; max-height:380px; }
 }
 
 /* Modal para editar nota */
@@ -536,19 +719,19 @@ button.ghost-btn:hover{
 .tags-container{
   display:flex;
   flex-wrap:wrap;
-  gap:6px;
-  margin-top:8px;
+  gap:4px;
+  margin-top:2px;
 }
 
 .tag{
   background:var(--surface);
   border:1px solid var(--border);
-  padding:3px 9px;
+  padding:2px 7px;
   border-radius:999px;
-  font-size:0.75rem;
+  font-size:0.7rem;
   display:inline-flex;
   align-items:center;
-  gap:5px;
+  gap:4px;
 }
 
 .tag-remove{
@@ -562,9 +745,9 @@ button.ghost-btn:hover{
   border:none;
   color:var(--muted);
   cursor:pointer;
-  font-size:1.2rem;
+  font-size:1.05rem;
   padding:0;
-  margin-right:5px;
+  margin-right:4px;
 }
 
 .favorite-btn.active{
@@ -595,11 +778,11 @@ button.ghost-btn:hover{
 .reminder-badge{
   background:#ff9f0a;
   color:#000;
-  padding:2px 8px;
+  padding:1px 6px;
   border-radius:999px;
-  font-size:0.72rem;
+  font-size:0.68rem;
   font-weight:600;
-  margin-left:5px;
+  margin-left:4px;
 }
 
 .reminder-active{
@@ -631,7 +814,7 @@ button.ghost-btn:hover{
 }
 .fade-in{ animation:fadeIn 0.2s ease forwards; }
 
-::-webkit-scrollbar{ width:8px; }
+::-webkit-scrollbar{ width:6px; height:6px; }
 ::-webkit-scrollbar-track{ background:transparent; }
 ::-webkit-scrollbar-thumb{ background:rgba(128,128,128,0.3); border-radius:999px; }
 
@@ -793,9 +976,10 @@ button.ghost-btn:hover{
   <!-- Login / Registro inicial -->
   <div id="loginView" style="text-align:center">
     <div style="text-align:center; margin-bottom:12px;">
-      <img src="https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI-G.png" 
+      <img src="https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI%20(Modo%20Oscuro).png" 
            alt="Logo Control Interno" 
            id="logoControlInternoLogin"
+           class="ci-theme-logo"
            style="max-width:110px; height:auto;">
     </div>
     
@@ -826,16 +1010,16 @@ button.ghost-btn:hover{
   <div id="diaryView" class="hidden">
     <div class="app-topbar">
       <span id="appearanceIndicator" class="small">Modo Oscuro</span>
-      <button id="openSettingsBtn" type="button" class="gear-btn" title="Configuración">
+      <button id="openSettingsBtn" type="button" class="gear-btn" title="Configuración" aria-label="Configuración">
         <span class="gear-icon">⚙</span>
-        <span>Configuración</span>
       </button>
     </div>
 
     <div style="text-align:center; margin-bottom:12px;">
-      <img src="https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI-G.png" 
+      <img src="https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI%20(Modo%20Oscuro).png" 
            alt="Logo Control Interno" 
            id="logoControlInternoApp"
+           class="ci-theme-logo"
            style="max-width:110px; height:auto;">
     </div>
     
@@ -848,32 +1032,39 @@ button.ghost-btn:hover{
     <!-- Contenido de pestañas -->
     <div class="tab-content active" id="notes-tab">
       <div class="panel">
-        <textarea id="noteText" placeholder="Escribe tu nota..."></textarea>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <input id="noteCategory" placeholder="Escribe categoría..." />
+        <div class="composer-toggle-header">
+          <strong>Nueva Nota</strong>
+          <button id="toggleComposerBtn" type="button" class="ghost-btn" style="padding:6px 10px; font-size:0.82rem;">Contraer</button>
+        </div>
+        <div id="composerBody" style="margin-top:10px;">
+          <textarea id="noteText" placeholder="Escribe tu nota..."></textarea>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <input id="noteCategory" placeholder="Escribe categoría..." />
+            </div>
+            <div class="form-group">
+              <select id="existingCategory"><option value="">Selecciona categoría existente</option></select>
+            </div>
           </div>
-          <div class="form-group">
-            <select id="existingCategory"><option value="">Selecciona categoría existente</option></select>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <input id="noteTags" placeholder="Etiquetas (separadas por coma)" />
+            </div>
+            <div class="form-group">
+              <input id="noteReminder" type="datetime-local" />
+            </div>
+          </div>
+          
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div class="checkbox-container" style="margin-bottom:0;">
+              <input type="checkbox" id="noteFavorite" />
+              <label for="noteFavorite">Marcar como favorita</label>
+            </div>
+            <div class="actions"><button id="addBtn">Agregar Nota</button></div>
           </div>
         </div>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <input id="noteTags" placeholder="Etiquetas (separadas por coma)" />
-          </div>
-          <div class="form-group">
-            <input id="noteReminder" type="datetime-local" />
-          </div>
-        </div>
-        
-        <div class="checkbox-container">
-          <input type="checkbox" id="noteFavorite" />
-          <label for="noteFavorite">Marcar como favorita</label>
-        </div>
-        
-        <div class="actions"><button id="addBtn">Agregar Nota</button></div>
       </div>
 
       <div class="search-panel">
@@ -926,32 +1117,53 @@ button.ghost-btn:hover{
         <button id="applyAdvancedFilters" type="button">Aplicar Filtros</button>
       </div>
 
-      <div class="panel" style="margin-top:20px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
-          <strong>Registros Pendientes</strong>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="togglePendingBtn" type="button" class="ghost-btn">Ocultar Pendientes</button>
-            <button id="toggleCompletedBtn" type="button" class="ghost-btn">Ocultar Completos</button>
-          </div>
+      <!-- Barra de vista compacta -->
+      <div class="workspace-bar">
+        <div class="view-tabs" role="tablist" aria-label="Vista de registros">
+          <button type="button" class="view-tab active" data-view="both">Dividida</button>
+          <button type="button" class="view-tab" data-view="pending">Pendientes <span id="tabPendingCount" class="count-pill">0</span></button>
+          <button type="button" class="view-tab" data-view="completed">Completos <span id="tabCompletedCount" class="count-pill">0</span></button>
         </div>
-        <div id="entries" class="entries"></div>
+        <span class="small">Doble clic en una tarjeta para editarla</span>
       </div>
 
-      <!-- Sección de registros completos -->
-      <div class="panel" style="margin-top:20px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong>Registros Completos</strong>
-        </div>
-        <div id="completedEntries" class="entries"></div>
-      </div>
-
-      <div class="action-buttons">
-        <button id="selectBtn" type="button" class="ghost-btn">Seleccionar</button>
-        <button id="cancelSelectBtn" type="button" class="ghost-btn hidden">Cancelar Selección</button>
+      <!-- Barra de acciones de selección -->
+      <div id="selectionBar" class="selection-bar hidden">
+        <span id="selectedCountLabel" class="small" style="font-weight:600; color:var(--text);">0 seleccionadas</span>
+        <button id="selectAllBtn" type="button" class="ghost-btn">Seleccionar todo</button>
         <button id="shareWhatsBtn" type="button" class="hidden">WhatsApp</button>
         <button id="shareEmailBtn" type="button" class="hidden">Email</button>
         <button id="shareWordBtn" type="button" class="hidden">Word</button>
-        <button id="selectAllBtn" type="button" class="ghost-btn hidden">Seleccionar todo</button>
+        <button id="cancelSelectBtn" type="button" class="ghost-btn">Cancelar Selección</button>
+      </div>
+
+      <!-- Contenedor de paneles en cuadrícula -->
+      <div id="workspaceGrid" class="workspace-grid">
+        <div class="panel" id="pendingPanel">
+          <div class="panel-toolbar">
+            <div>
+              <strong>Registros Pendientes</strong>
+              <span id="pendingBadgeCount" class="count-pill">0</span>
+            </div>
+            <div class="panel-toolbar-actions">
+              <button id="selectBtn" type="button" class="ghost-btn">Seleccionar</button>
+              <button id="togglePendingBtn" type="button" class="ghost-btn">Ocultar Pendientes</button>
+              <button id="toggleCompletedBtn" type="button" class="ghost-btn">Ocultar Completos</button>
+            </div>
+          </div>
+          <div id="entries" class="entries"></div>
+        </div>
+
+        <!-- Sección de registros completos -->
+        <div class="panel" id="completedPanel">
+          <div class="panel-toolbar">
+            <div>
+              <strong>Registros Completos</strong>
+              <span id="completedBadgeCount" class="count-pill">0</span>
+            </div>
+          </div>
+          <div id="completedEntries" class="entries"></div>
+        </div>
       </div>
     </div>
 
@@ -1065,11 +1277,6 @@ button.ghost-btn:hover{
       
       <div id="advancedSearchResults" class="entries"></div>
     </div>
-
-    <div class="footer-bar">
-      <span class="small">Doble clic en una nota para editarla</span>
-      <button id="logoutBtn" type="button" class="danger">Cerrar sesión</button>
-    </div>
   </div>
 </div>
 
@@ -1143,6 +1350,21 @@ button.ghost-btn:hover{
         <button id="importJsonBtn" type="button" class="ghost-btn">Importar JSON</button>
         <input type="file" id="importFileInput" accept=".json" class="hidden"/>
       </div>
+    </div>
+
+    <!-- 5. Sesión -->
+    <div class="settings-section" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+      <div>
+        <p class="settings-section-title" style="margin:0;">Sesión</p>
+        <p class="small" style="margin:2px 0 0 0;">Cerrar sesión actual</p>
+      </div>
+      <button id="logoutBtn" type="button" class="logout-icon-btn" title="Cerrar sesión" aria-label="Cerrar sesión">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+      </button>
     </div>
   </div>
 </div>
@@ -1237,12 +1459,56 @@ const LS_AUTH = 'scriptum_auth_credentials';
 const LS_SESSION = 'scriptum_session';
 const LS_PREFS = 'scriptum_ui_preferences';
 
+const LOGO_LIGHT_URL = 'https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI%20(Modo%20Claro).png';
+const LOGO_DARK_URL = 'https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI%20(Modo%20Oscuro).png';
+
 let SESSION = { unlocked: false };
 let UI_PREFS = { mode: 'dark', color: 'blue' };
 let selecting = false;
 let selectedEntries = [];
 let pendingHidden = false;
 let completedHidden = false;
+let activeWorkspaceView = 'both';
+
+/* ============================
+   VISTA COMPACTA / PESTAÑAS DE TRABAJO
+   ============================ */
+function applyWorkspaceView() {
+  const grid = document.getElementById('workspaceGrid');
+  const pendingPanel = document.getElementById('pendingPanel');
+  const completedPanel = document.getElementById('completedPanel');
+
+  document.querySelectorAll('.view-tab').forEach(tab => {
+    tab.classList.toggle('active', tab.dataset.view === activeWorkspaceView);
+  });
+
+  if (activeWorkspaceView === 'both') {
+    grid.classList.remove('single-col');
+    pendingPanel.classList.remove('hidden');
+    completedPanel.classList.remove('hidden');
+  } else if (activeWorkspaceView === 'pending') {
+    grid.classList.add('single-col');
+    pendingPanel.classList.remove('hidden');
+    completedPanel.classList.add('hidden');
+  } else if (activeWorkspaceView === 'completed') {
+    grid.classList.add('single-col');
+    pendingPanel.classList.add('hidden');
+    completedPanel.classList.remove('hidden');
+  }
+}
+
+document.querySelectorAll('.view-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    activeWorkspaceView = tab.dataset.view;
+    applyWorkspaceView();
+  });
+});
+
+document.getElementById('toggleComposerBtn').addEventListener('click', (e) => {
+  const body = document.getElementById('composerBody');
+  const hidden = body.classList.toggle('hidden');
+  e.target.textContent = hidden ? 'Expandir' : 'Contraer';
+});
 
 /* ============================
    MODOS Y COLOR DE LA APP
@@ -1256,6 +1522,13 @@ function applyAppearance() {
   const effectiveMode = UI_PREFS.mode === 'auto' ? resolveDayNightMode() : UI_PREFS.mode;
   document.body.classList.remove('mode-light', 'mode-dark', 'color-blue', 'color-indigo', 'color-teal', 'color-green', 'color-orange', 'color-pink');
   document.body.classList.add(`mode-${effectiveMode}`, `color-${UI_PREFS.color}`);
+
+  const activeLogoSrc = effectiveMode === 'light' ? LOGO_LIGHT_URL : LOGO_DARK_URL;
+  document.querySelectorAll('.ci-theme-logo').forEach(img => {
+    if (img.src !== activeLogoSrc) {
+      img.src = activeLogoSrc;
+    }
+  });
 
   document.querySelectorAll('.mode-chip').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.mode === UI_PREFS.mode);
@@ -1753,6 +2026,13 @@ document.getElementById('deleteEditBtn').addEventListener('click',()=>{
   }
 });
 
+function updateSectionCounts(activeCount, completedCount) {
+  document.getElementById('pendingBadgeCount').textContent = activeCount;
+  document.getElementById('completedBadgeCount').textContent = completedCount;
+  document.getElementById('tabPendingCount').textContent = activeCount;
+  document.getElementById('tabCompletedCount').textContent = completedCount;
+}
+
 /* REFRESH ENTRIES */
 function refreshEntriesUI(){
   const container=document.getElementById('entries');
@@ -1789,6 +2069,8 @@ function refreshEntriesUI(){
 
   const activeEntries = filtered.filter(e=>e.status!=='Completo');
   const completedEntries = filtered.filter(e=>e.status==='Completo');
+
+  updateSectionCounts(activeEntries.length, completedEntries.length);
 
   const priorityOrder = { 'Alta':1, 'Media':2, 'Baja':3, '':4 };
   activeEntries.sort((a,b)=>priorityOrder[a.priority||''] - priorityOrder[b.priority||'']);
@@ -1840,13 +2122,13 @@ function refreshEntriesUI(){
       }
       
       div.innerHTML=`
-        <div>
+        <div class="entry-body" title="${e.text.replace(/"/g, '&quot;')}">
           <input type="checkbox" data-id="${e.id}" ${checked} class="${displayClass}"/>
           <button class="favorite-btn ${e.favorite ? 'active' : ''}" onclick="toggleFavorite('${e.id}')">★</button>
           <strong>${e.numero}.</strong> ${e.text.replace(/\n/g,'<br>')} ${reminderBadge}
         </div>
         <div class="meta">
-          <span>${e.category}</span>
+          <span title="${e.category}">${e.category}</span>
           <span>${e.date}</span>
         </div>
         ${tagsHTML}
@@ -2115,6 +2397,8 @@ function displayFilteredResults(entries) {
   
   const activeEntries = entries.filter(e => e.status !== 'Completo');
   const completedEntries = entries.filter(e => e.status === 'Completo');
+
+  updateSectionCounts(activeEntries.length, completedEntries.length);
   
   const priorityOrder = { 'Alta':1, 'Media':2, 'Baja':3, '':4 };
   activeEntries.sort((a,b) => priorityOrder[a.priority||''] - priorityOrder[b.priority||'']);
@@ -2125,7 +2409,7 @@ function displayFilteredResults(entries) {
   
   function renderEntries(list, containerTarget){
     if (list.length === 0) {
-      containerTarget.innerHTML = '<p class="small">No se encontraron notas que coincidan con los filtros.</p>';
+      containerTarget.innerHTML = '<p class="small" style="grid-column:1 / -1; text-align:center;">No se encontraron notas que coincidan con los filtros.</p>';
       return;
     }
     
@@ -2168,12 +2452,12 @@ function displayFilteredResults(entries) {
       }
       
       div.innerHTML = `
-        <div>
+        <div class="entry-body" title="${e.text.replace(/"/g, '&quot;')}">
           <button class="favorite-btn ${e.favorite ? 'active' : ''}">★</button>
           <strong>${e.numero}.</strong> ${e.text.replace(/\n/g,'<br>')} ${reminderBadge}
         </div>
         <div class="meta">
-          <span>${e.category}</span>
+          <span title="${e.category}">${e.category}</span>
           <span>${e.date}</span>
         </div>
         ${tagsHTML}
@@ -2275,7 +2559,7 @@ function displayAdvancedSearchResults(entries) {
   resultsContainer.innerHTML = '';
   
   if (entries.length === 0) {
-    resultsContainer.innerHTML = '<p class="small">No se encontraron notas que coincidan con los criterios de búsqueda.</p>';
+    resultsContainer.innerHTML = '<p class="small" style="grid-column:1 / -1; text-align:center;">No se encontraron notas que coincidan con los criterios de búsqueda.</p>';
     return;
   }
   
@@ -2322,12 +2606,12 @@ function displayAdvancedSearchResults(entries) {
     }
     
     div.innerHTML = `
-      <div>
+      <div class="entry-body" title="${e.text.replace(/"/g, '&quot;')}">
         <button class="favorite-btn ${e.favorite ? 'active' : ''}">★</button>
         <strong>${e.numero}.</strong> ${e.text.replace(/\n/g,'<br>')} ${reminderBadge}
       </div>
       <div class="meta">
-        <span>${e.category}</span>
+        <span title="${e.category}">${e.category}</span>
         <span>${e.date}</span>
       </div>
       ${tagsHTML}
@@ -2420,6 +2704,7 @@ if ('Notification' in window) {
 
 window.addEventListener('load', () => {
   applyAppearance();
+  applyWorkspaceView();
   if (SESSION.unlocked) {
     updateStats();
   }
@@ -2443,8 +2728,7 @@ document.getElementById('selectBtn').addEventListener('click',()=>{
   selecting=true;
   selectedEntries=[];
   document.getElementById('selectBtn').classList.add('hidden');
-  document.getElementById('cancelSelectBtn').classList.remove('hidden');
-  document.getElementById('selectAllBtn').classList.remove('hidden');
+  document.getElementById('selectionBar').classList.remove('hidden');
   refreshEntriesUI();
 });
 
@@ -2452,8 +2736,7 @@ document.getElementById('cancelSelectBtn').addEventListener('click',()=>{
   selecting=false;
   selectedEntries=[];
   document.getElementById('selectBtn').classList.remove('hidden');
-  document.getElementById('cancelSelectBtn').classList.add('hidden');
-  document.getElementById('selectAllBtn').classList.add('hidden');
+  document.getElementById('selectionBar').classList.add('hidden');
   toggleShareButtons();
   refreshEntriesUI();
 });
@@ -2466,6 +2749,7 @@ document.getElementById('selectAllBtn').addEventListener('click',()=>{
 
 function toggleShareButtons(){
   const hasSelection=selectedEntries.length>0;
+  document.getElementById('selectedCountLabel').textContent = `${selectedEntries.length} seleccionada${selectedEntries.length === 1 ? '' : 's'}`;
   document.getElementById('shareWhatsBtn').classList.toggle('hidden',!hasSelection);
   document.getElementById('shareEmailBtn').classList.toggle('hidden',!hasSelection);
   document.getElementById('shareWordBtn').classList.toggle('hidden',!hasSelection);
@@ -2517,8 +2801,9 @@ document.getElementById('shareWordBtn').addEventListener('click',()=>{
 
 <div style="text-align:center; font-size:0.85rem; color:#555; position:fixed; bottom:10px; width:100%; z-index:101;">
     <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
-        <img src="https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI-G.png" 
+        <img src="https://raw.githubusercontent.com/internalcontrolengineering/Desarrollos/main/LogoCI%20(Modo%20Oscuro).png" 
              alt="Control Interno" 
+             class="ci-theme-logo"
              style="height:22px; width:auto; object-fit:contain; opacity:0.5;">
         <div style="width:1px; height:24px; background-color:#cbd5e1;"></div>
         <div style="display:flex; flex-direction:column; line-height:1.2;">
